@@ -115,7 +115,7 @@
       c.zoom = Math.min(c.maxZoom, Math.max(c.minZoom, next)); c.x = w.x - sx / c.zoom; c.y = w.y - sy / c.zoom; c.clampTo(this.grid);
     }
     /** 지도 색(레트로 픽셀 지도처럼 몇 가지 평평한 색만 쓴다). 바다는 뭍에서 멀수록 짙어지는 세 단.
-     *  뭍은 가장 가까운 주(걸음 수)의 세력 색을 아주 옅게 머금어 땅의 주인이 한눈에 보이고, 바다에 닿은 칸은 조금 짙게 해 해안선을 세운다.
+     *  뭍은 가장 가까운 주(칸 수)의 세력 색을 아주 옅게 머금어 땅의 주인이 한눈에 보이고, 바다에 닿은 칸은 조금 짙게 해 해안선을 세운다.
      *  seasons는 철마다의 색 한 벌이다(봄 연둣빛 · 여름 풀빛 · 가을 누런빛 · 겨울 눈빛). */
     palette(grid) {
       const w = this.world, at = (c, r) => w.map.at(c, r), land = (c, r) => at(c, r) === 'land', depth = DH.shoreDistance(grid, land);
@@ -619,7 +619,7 @@
         if (me && p.owner === me && this.mode !== 'pick' && gm.freeIn(p.id).length) { const x = P.x - 7, y = P.y - top + 1, r = 2.7; g.beginPath(); g.moveTo(x, y - r); g.lineTo(x + r, y); g.lineTo(x, y + r); g.lineTo(x - r, y); g.closePath(); g.fillStyle = ACCENT; g.fill(); g.lineWidth = 0.8; g.strokeStyle = INK; g.stroke(); }      // 재야 장수가 있는 우리 주(노란 마름모)
         if (me && gm.allied(me, p.owner)) { g.beginPath(); g.arc(P.x - 7, P.y - top + 1, 1.9, 0, Math.PI * 2); g.fillStyle = '#2e9e5b'; g.fill(); g.lineWidth = 0.8; g.strokeStyle = '#fff'; g.stroke(); }                  // 동맹의 주
       }
-      // 길을 가는 부대와 수레: 지나온 길에 점선을 남기고, 걸음에 맞춰 조금씩 들썩인다
+      // 길을 가는 부대와 수레: 지나온 길에 점선을 남기고, 이동에 맞춰 조금씩 들썩인다
       for (const m of this.marches) {
         const q = this.marchAt(m, t), bob = Math.abs(Math.sin(t / 3.2)) * 0.7;
         g.beginPath(); g.moveTo(m.pts[0].x, m.pts[0].y); for (let i = 1; i < m.pts.length; i++) g.lineTo(m.pts[i].x, m.pts[i].y);

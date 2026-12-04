@@ -31,7 +31,7 @@
       }
       return out;
     }
-    /** 대각으로 한 칸 갈 때, 그 모서리를 낀 두 칸이 모두 막혔으면 참. 길 찾기가 이 걸음을 버린다.
+    /** 대각으로 한 칸 갈 때, 그 모서리를 낀 두 칸이 모두 막혔으면 참. 길 찾기가 이 이동을 버린다.
      *  이 검사가 없으면 대각으로 놓인 땅(지협·반도) 사이를 배가 빠져나간다. */
     squeezed(c, r, nc, nr, passable) {
       if (nr === r) return false;
@@ -39,7 +39,7 @@
       if (!dc) return false;
       return !passable(this.normC(c + dc), r) && !passable(c, nr);
     }
-    /** 한 걸음의 값. 대각은 아주 조금 비싸게 쳐서, 칸 수가 같은 길 가운데 덜 꺾이는 길을 고르게 한다(칸 수는 그대로). */
+    /** 한 칸 이동의 값. 대각은 아주 조금 비싸게 쳐서, 칸 수가 같은 길 가운데 덜 꺾이는 길을 고르게 한다(칸 수는 그대로). */
     stepCost(c, r, nc, nr) { return nr !== r && nc !== c ? 1 + 1 / 1024 : 1; }
     distance(c1, r1, c2, r2) {
       let dx = Math.abs(c1 - c2); const dy = Math.abs(r1 - r2);
@@ -105,7 +105,7 @@
   }
 
   /** A* 길 찾기. 어느 격자든 neighbors·distance만 쓴다. passable(c,r)이 참인 칸으로만 간다. 못 가면 null.
-   *  격자에 squeezed가 있으면(사각 격자) 막힌 두 칸 사이의 대각 걸음은 가지 않는다.
+   *  격자에 squeezed가 있으면(사각 격자) 막힌 두 칸 사이의 대각 이동은 하지 않는다.
    *  @returns {Array<[number,number]>|null} 출발 칸을 뺀 경로 */
   function findPath(grid, from, to, passable, maxNodes = 200000) {
     const key = (c, r) => r * grid.cols + c;
@@ -174,7 +174,7 @@
       }
       return out;
     }
-    /** 가장 적은 걸음의 길(출발·도착 포함). 없으면 null. via(id)가 거짓인 노드는 지나지 않는다. */
+    /** 이동 수가 가장 적은 길(출발·도착 포함). 없으면 null. via(id)가 거짓인 노드는 지나지 않는다. */
     path(a, b, via = () => true) {
       const prev = new Map([[a, null]]), q = [a];
       while (q.length) {

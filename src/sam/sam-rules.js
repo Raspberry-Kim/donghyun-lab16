@@ -476,7 +476,7 @@
     }
 
     // ───────── AI 군주 · 위임받은 태수 ─────────
-    /** 세력 f의 주마다 전선까지 몇 걸음인지(칠 수 있는 주나 공백지와 맞닿으면 0). 자기 땅만 밟아 센다. */
+    /** 세력 f의 주마다 전선까지 몇 주 떨어졌는지(칠 수 있는 주나 공백지와 맞닿으면 0). 자기 땅만 밟아 센다. */
     frontDistance(f) {
       const d = new Map(); let ring = this.provincesOf(f).filter(p => this.targets(p.id).length || this.openLand(p.id).length).map(p => p.id);
       ring.forEach(id => d.set(id, 0));

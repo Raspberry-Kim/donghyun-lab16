@@ -63,7 +63,7 @@
     }
   }
 
-  /** 칸마다 가장 가까운 뭍까지의 걸음 수(뭍은 0, 뭍이 없으면 Infinity). r*cols+c 자리에 담는다. 바다를 깊이로 칠할 때 쓴다. */
+  /** 칸마다 가장 가까운 뭍까지의 칸 수(뭍은 0, 뭍이 없으면 Infinity). r*cols+c 자리에 담는다. 바다를 깊이로 칠할 때 쓴다. */
   function shoreDistance(grid, isLand) {
     const n = grid.cols * grid.rows, d = new Float64Array(n).fill(Infinity), q = [];
     for (let r = 0; r < grid.rows; r++) for (let c = 0; c < grid.cols; c++) if (isLand(c, r)) { d[r * grid.cols + c] = 0; q.push(c, r); }
