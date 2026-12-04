@@ -21,7 +21,7 @@
       this._raf = root.requestAnimationFrame(this._frame);
     }
     stop() { this.running = false; if (this._raf) root.cancelAnimationFrame(this._raf); this._raf = 0; }
-    /** 논리 틱 n번과 그리기 한 번. 시험·한 걸음 실행용. */
+    /** 논리 틱 n번과 그리기 한 번. 시험·한 단계 실행용. */
     step(n = 1) { for (let i = 0; i < n; i++) this.update(this.tick++); this.render(0); }
     _frame(now) {
       if (!this.running) return;

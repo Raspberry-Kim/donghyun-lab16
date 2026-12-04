@@ -1,4 +1,4 @@
-# 동현삼 v1.15
+# 동현삼 v1.16
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24106052.svg)](https://doi.org/10.5281/zenodo.24106052)
 
@@ -515,7 +515,7 @@ Layout   DOM. setInfo(위 띠) · setDetail(설명) · setMenu(버튼) · log(�
 
 - 화면에 걸친 칸만 그린다. 같은 색끼리 한 경로로 모아 칠하고, 사각 격자는 한 줄에서 이어진 같은 타일을 긴 네모 하나로 합친다.
 - `Camera`: `pan · zoomAt · centerOn · clampTo · toWorld · toScreen`. 동서로 이어진 지도는 x를 한 바퀴 안으로 접는다.
-- `DH.shoreDistance(grid, isLand)`: 칸마다 가장 가까운 뭍까지의 걸음 수. 두 게임이 바다를 뭍에서 멀수록 짙은 세 단(얕은 물 · 연안 · 대양)으로 칠할 때 쓴다. `DH.mixColor(a, b, t)`: 두 색을 섞는다(해안선 · 동현삼의 세력 색).
+- `DH.shoreDistance(grid, isLand)`: 칸마다 가장 가까운 뭍까지의 칸 수. 두 게임이 바다를 뭍에서 멀수록 짙은 세 단(얕은 물 · 연안 · 대양)으로 칠할 때 쓴다. `DH.mixColor(a, b, t)`: 두 색을 섞는다(해안선 · 동현삼의 세력 색).
 
 ### Layout: 화면 나누기
 

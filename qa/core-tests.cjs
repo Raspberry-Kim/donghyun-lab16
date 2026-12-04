@@ -59,7 +59,7 @@ ok('길 찾기: 대각으로 놓인 벽 사이를 빠져나가지 않는다 · �
   const w = new DH.SquareGrid(10, 4, 1, { wrapX: true, diagonal: true }), seam = (c, r) => !((c === 0 && r === 1) || (c === 9 && r === 2));
   assert.strictEqual(w.squeezed(9, 1, 0, 2, seam), true, '동서 이음매에서도 같다');
   const o = new DH.SquareGrid(20, 9, 1, { diagonal: true }), p = DH.findPath(o, [0, 4], [16, 6], () => true); assert.strictEqual(p.length, 16);
-  assert.ok(p.every(([, r]) => r >= 4 && r <= 6), '위아래로 헛돌지 않는다'); assert.strictEqual(p.filter(([c, r], i) => r !== (i ? p[i - 1][1] : 4)).length, 2, '대각 걸음은 꼭 필요한 두 번');
+  assert.ok(p.every(([, r]) => r >= 4 && r <= 6), '위아래로 헛돌지 않는다'); assert.strictEqual(p.filter(([c, r], i) => r !== (i ? p[i - 1][1] : 4)).length, 2, '대각 이동은 꼭 필요한 두 번');
 });
 ok('타일 렌더러: 화면에 걸친 칸만 · 사각은 같은 타일을 줄마다 합쳐 그린다 · 육각은 칸마다', () => {
   const calls = { rect: 0, moveTo: 0, fill: 0 }; const g = new Proxy({}, { get: (t, k) => (k in calls ? () => calls[k]++ : () => {}), set: () => true });
@@ -99,7 +99,7 @@ ok('이동 범위: 지형 값만큼 깎인다 · 못 가는 칸 · 출발 칸 �
   const g = new DH.HexGrid(10, 10, 1), cost = (c, r) => (c === 3 ? 3 : c === 5 ? 4 : c === 7 ? Infinity : 1), m = DH.moveRange(g, [1, 4], 5, cost);
   assert.strictEqual(m.get('1,4').cost, 0); assert.strictEqual(m.get('2,4').cost, 1); assert.strictEqual(m.get('3,4').cost, 4); assert.strictEqual(m.get('4,4').cost, 5); assert.ok(!m.has('5,4') && !m.has('7,4'));
   for (const v of m.values()) assert.ok(v.cost <= 5); let k = '4,4', n = 0; while (m.get(k).from) { k = m.get(k).from; n++; } assert.deepStrictEqual([k, n], ['1,4', 3]);
-  assert.strictEqual(DH.moveRange(g, [1, 4], 0, cost).size, 1); assert.strictEqual(DH.moveRange(g, [4, 4], 3, () => 1).size, 37, '평지에서 3걸음 안은 37칸');
+  assert.strictEqual(DH.moveRange(g, [1, 4], 0, cost).size, 1); assert.strictEqual(DH.moveRange(g, [4, 4], 3, () => 1).size, 37, '평지에서 3칸 거리 안은 37칸');
 });
 ok('내정: 농지 개발(금 100 → 농지 +3+지력÷20, 민심 +2) · 주마다 한 달에 한 번', () => {
   const g = newGame(), p = g.P(12); assert.deepStrictEqual([p.gold, p.farm, p.loyalty, p.acted], [550, 45, 65, false]);
